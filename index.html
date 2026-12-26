@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منظّف الصوت</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+body{font-family:system-ui;background:#111;color:#eee;max-width:480px;margin:auto;padding:16px}
+label{display:block;margin:14px 0}input[type=range],input[type=file],audio{width:100%}
+button,a.btn{display:block;box-sizing:border-box;width:100%;padding:14px;margin:10px 0;border:0;border-radius:12px;background:#e53350;color:#fff;font-size:18px;text-align:center;text-decoration:none}
+button:disabled{opacity:.4}
+</style>
+</head>
+<body>
+<h2>🎙️ تنظيف الصوت وتحويله MP3</h2>
+<p>سجّل الشاشة من زر الآيفون، بعدين اختار الفيديو من هون.</p>
+<input type="file" id="file" accept="video/*,audio/*">
+<label><input type="checkbox" id="rumble" checked> إزالة الهدير والطنين</label>
+<label><input type="checkbox" id="hiss" checked> تخفيف الوشوشة العالية</label>
+<label><input type="checkbox" id="level" checked> موازنة الصوت العالي والواطي</label>
+<label>توضيح الكلام <input type="range" id="clarity" min="0" max="10" value="4"></label>
+<label>كتم الضجيج بالسكتات <input type="range" id="gate" min="0" max="10" value="3"></label>
+<button id="go" disabled>نظّف وحوّل إلى MP3</button>
+<p id="status"></p>
+<audio id="player" controls hidden></audio>
+<a id="save" class="btn" hidden>حفظ الملف</a>
+<script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
